@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  web-app:
+    build: .
+    container_name: employee_manager_app
+    ports:
+      - "8080:80" # Maps port 8080 on your machine to port 80 inside the container (Change 80 to 3000 if using Node.js)
+    networks:
+      - employee-net
+    depends_on:
+      - database
+
+  database:
+    image: postgres:15-alpine
+    container_name: employee_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret_password
+      POSTGRES_DB: employee_management
+    ports:
+      - "5432:5432"
+    networks:
+      - employee-net
+
+networks:
+  employee-net:
+    driver: bridge
